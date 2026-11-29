@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chemroute"
+version = "0.1.0"
+description = "Evidence-backed literature review and route planning for organic synthesis"
+requires-python = ">=3.10"
+dependencies = ["pypdf>=5,<7"]
+
+[project.optional-dependencies]
+route = ["rdkit>=2024.9"]
+
+[project.scripts]
+chemroute = "chemroute.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["chemroute*"]
